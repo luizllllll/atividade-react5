@@ -2,7 +2,7 @@
 
 **Autor:** Luiz Felipe
 
-Catálogo de cursos feito como **SPA (Single Page Application)** com React + Vite + **React Router** + Tailwind CSS. Tem 3 rotas principais (**Home**, **Listagem** e **Detalhes**), uma NavBar fixa e responsiva com link ativo, um Layout padrão com `<Outlet />` e uma rota dinâmica com `useParams`.
+Pokédex (catálogo de Pokémon, continuando o tema das atividades anteriores) feita como **SPA (Single Page Application)** com React + Vite + **React Router** + Tailwind CSS. Tem 3 rotas principais (**Home**, **Listagem** e **Detalhes**), uma NavBar fixa e responsiva com link ativo, um Layout padrão com `<Outlet />` e uma rota dinâmica com `useParams`.
 
 ## Como rodar
 
@@ -16,8 +16,8 @@ npm run dev
 | URL | Página | O que mostra |
 |---|---|---|
 | `/` | `Home` | Página inicial com chamada para o catálogo |
-| `/cursos` | `Listagem` | Lista de cursos; cada card leva para os detalhes |
-| `/item/:id` | `Detalhes` | Detalhes do curso. O `id` vem da URL via `useParams` |
+| `/pokemons` | `Listagem` | Lista de Pokémon; cada card leva para os detalhes |
+| `/item/:id` | `Detalhes` | Detalhes do Pokémon. O `id` vem da URL via `useParams` |
 | qualquer outra | `NaoEncontrado` | Página 404 |
 
 ## Estrutura
@@ -34,7 +34,7 @@ src/
 │   ├── Listagem.jsx
 │   ├── Detalhes.jsx        → useParams para ler o id
 │   └── NaoEncontrado.jsx   → rota "*" (404)
-├── data/cursos.js          → dados dos cursos
+├── data/pokemons.js        → dados dos Pokémon
 ├── App.jsx                 → BrowserRouter, Routes e Route
 └── main.jsx
 ```
@@ -58,7 +58,7 @@ No `App.jsx`:
   <Routes>
     <Route path="/" element={<Layout />}>
       <Route index element={<Home />} />
-      <Route path="cursos" element={<Listagem />} />
+      <Route path="pokemons" element={<Listagem />} />
       <Route path="item/:id" element={<Detalhes />} />
       <Route path="*" element={<NaoEncontrado />} />
     </Route>
@@ -70,10 +70,10 @@ No `App.jsx`:
 
 - **Páginas:** `Home`, `Listagem` e `Detalhes`, na pasta `src/pages`.
 - **NavBar fixa e responsiva:** usa `fixed top-0`. Em telas médias para cima, os links ficam em linha (`md:flex`). No celular, aparece um botão ☰ que abre e fecha o menu com `useState`.
-- **NavLink com classe de ativo:** o `NavLink` passa `{ isActive }` para a função de `className`, e o link da página atual fica destacado em ciano:
+- **NavLink com classe de ativo:** o `NavLink` passa `{ isActive }` para a função de `className`, e o link da página atual fica destacado em branco:
 
   ```jsx
-  <NavLink to="/cursos" className={({ isActive }) => (isActive ? 'bg-cyan-500 ...' : 'text-gray-300 ...')}>
+  <NavLink to="/pokemons" className={({ isActive }) => (isActive ? 'bg-white text-red-600 ...' : 'text-white ...')}>
   ```
 
 - **Layout com `<Outlet />`:** a NavBar e o Footer ficam no `Layout`, que é a rota pai. O `<Outlet />` é o lugar onde o React Router coloca a página da rota filha. Assim o Header e o Footer não se repetem em cada página.
@@ -83,11 +83,11 @@ No `App.jsx`:
 A rota `item/:id` aceita qualquer valor no lugar de `:id`. Na página `Detalhes`:
 
 ```jsx
-const { id } = useParams();                              // /item/3 → id = "3"
-const curso = cursos.find((c) => c.id === Number(id));   // o id da URL é texto
+const { id } = useParams();                              // /item/25 → id = "25"
+const pokemon = pokemons.find((p) => p.id === Number(id));   // o id da URL é texto
 ```
 
-O `id` capturado aparece na tela (`useParams() → id = "3"`) junto com os dados do curso. Se o id não existir, por exemplo `/item/99`, aparece um alerta de erro.
+O `id` capturado aparece na tela (`useParams() → id = "25"`) junto com os dados do Pokémon. Se o id não existir, por exemplo `/item/99`, aparece um alerta de erro.
 
 ### Parte 4 - Reflexão abaixo.
 
@@ -97,7 +97,7 @@ O `id` capturado aparece na tela (`useParams() → id = "3"`) junto com os dados
 
 ### Roteamento tradicional (vários arquivos `.html`)
 
-Cada página é um arquivo separado: `index.html`, `cursos.html`, `detalhes.html`. Ao clicar num link `<a href="cursos.html">`:
+Cada página é um arquivo separado: `index.html`, `pokemons.html`, `detalhes.html`. Ao clicar num link `<a href="pokemons.html">`:
 
 1. O navegador faz uma **nova requisição ao servidor**.
 2. O servidor devolve **outro documento HTML inteiro**.
@@ -129,4 +129,4 @@ Existe **um único `index.html`**. O React Router observa a URL e decide qual co
 | Página de detalhe | Um arquivo por item | Uma rota dinâmica (`/item/:id`) |
 | Experiência | Pisca a cada troca | Fluida, parecida com um app |
 
-**Cuidados da SPA:** o primeiro carregamento baixa mais JavaScript. Ao publicar o site, o servidor precisa ser configurado para devolver o `index.html` em qualquer URL, senão abrir `/cursos` direto dá erro 404. E, por padrão, o SEO é mais difícil, já que o conteúdo é montado pelo JavaScript.
+**Cuidados da SPA:** o primeiro carregamento baixa mais JavaScript. Ao publicar o site, o servidor precisa ser configurado para devolver o `index.html` em qualquer URL, senão abrir `/pokemons` direto dá erro 404. E, por padrão, o SEO é mais difícil, já que o conteúdo é montado pelo JavaScript.

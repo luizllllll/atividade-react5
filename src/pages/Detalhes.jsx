@@ -2,36 +2,42 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import Badge from '../components/Badge/Badge';
 import Button from '../components/Button/Button';
 import Alert from '../components/Alert/Alert';
-import cursos from '../data/cursos';
+import pokemons from '../data/pokemons';
 
 function Detalhes() {
-  // useParams lê os parâmetros da URL. Na rota "/item/:id", a URL /item/3 vira { id: '3' }
+  // useParams lê os parâmetros da URL. Na rota "/item/:id", a URL /item/25 vira { id: '25' }
   const { id } = useParams();
   const navigate = useNavigate();
 
   // O id da URL é sempre texto, por isso o Number()
-  const curso = cursos.find((c) => c.id === Number(id));
+  const pokemon = pokemons.find((p) => p.id === Number(id));
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="rounded-lg bg-gray-900 px-4 py-2 font-mono text-sm text-cyan-400">
+      <div className="rounded-lg bg-gray-900 px-4 py-2 font-mono text-sm text-yellow-300">
         useParams() → id = &quot;{id}&quot;
       </div>
 
-      {curso ? (
-        <article className="rounded-2xl bg-white p-6 shadow-md sm:p-10">
-          <span className="mb-4 block text-6xl">{curso.emoji}</span>
-          <p className="mb-1 text-sm font-medium text-gray-500">Curso #{id}</p>
-          <h1 className="mb-4 text-3xl font-bold text-gray-900">{curso.titulo}</h1>
-          <div className="mb-6 flex flex-wrap gap-2">
-            <Badge color="blue">{curso.categoria}</Badge>
-            <Badge color={curso.nivel === 'Iniciante' ? 'green' : 'yellow'}>{curso.nivel}</Badge>
-            <Badge color="gray">{curso.horas} horas</Badge>
+      {pokemon ? (
+        <article className="grid items-center gap-6 rounded-2xl bg-white p-6 shadow-md sm:grid-cols-2 sm:p-10">
+          <img
+            src={pokemon.imagem}
+            alt={pokemon.nome}
+            className="mx-auto h-56 w-56 rounded-full bg-gray-100 object-contain"
+          />
+          <div>
+            <p className="mb-1 text-sm font-medium text-gray-500">Pokémon #{String(pokemon.id).padStart(3, '0')}</p>
+            <h1 className="mb-4 text-3xl font-bold text-gray-900">{pokemon.nome}</h1>
+            <div className="mb-6 flex flex-wrap gap-2">
+              <Badge color={pokemon.cor}>{pokemon.tipo}</Badge>
+              <Badge color="gray">{pokemon.altura} m</Badge>
+              <Badge color="gray">{pokemon.peso} kg</Badge>
+            </div>
+            <p className="text-lg text-gray-700">{pokemon.descricao}</p>
           </div>
-          <p className="text-lg text-gray-700">{curso.descricao}</p>
         </article>
       ) : (
-        <Alert variant="error">Nenhum curso encontrado com o id &quot;{id}&quot;.</Alert>
+        <Alert variant="error">Nenhum Pokémon encontrado com o id &quot;{id}&quot;.</Alert>
       )}
 
       <div className="flex flex-wrap gap-3">
@@ -39,10 +45,10 @@ function Detalhes() {
           ← Voltar
         </Button>
         <Link
-          to="/cursos"
-          className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white transition-colors hover:bg-blue-700"
+          to="/pokemons"
+          className="rounded-lg bg-red-600 px-4 py-2 font-medium text-white transition-colors hover:bg-red-700"
         >
-          Ver todos os cursos
+          Ver todos os Pokémon
         </Link>
       </div>
     </div>
