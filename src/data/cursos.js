@@ -1,0 +1,58 @@
+const cursos = [
+  {
+    id: 1,
+    titulo: 'HTML e CSS do Zero',
+    categoria: 'Front-end',
+    nivel: 'Iniciante',
+    horas: 20,
+    emoji: '🌐',
+    descricao: 'Aprenda a estruturar páginas com HTML semântico e a estilizar com CSS, incluindo Flexbox e Grid.',
+  },
+  {
+    id: 2,
+    titulo: 'JavaScript Moderno',
+    categoria: 'Front-end',
+    nivel: 'Iniciante',
+    horas: 35,
+    emoji: '⚡',
+    descricao: 'Variáveis, funções, arrays, objetos, manipulação do DOM, promises e async/await.',
+  },
+  {
+    id: 3,
+    titulo: 'React com Hooks',
+    categoria: 'Front-end',
+    nivel: 'Intermediário',
+    horas: 40,
+    emoji: '⚛️',
+    descricao: 'Componentes, props, useState, useEffect, lifting state up e React Router.',
+  },
+  {
+    id: 4,
+    titulo: 'Tailwind CSS na Prática',
+    categoria: 'Design',
+    nivel: 'Intermediário',
+    horas: 15,
+    emoji: '🎨',
+    descricao: 'Classes utilitárias, responsividade, estados e criação de uma biblioteca de componentes.',
+  },
+  {
+    id: 5,
+    titulo: 'Node.js e APIs REST',
+    categoria: 'Back-end',
+    nivel: 'Intermediário',
+    horas: 45,
+    emoji: '🟢',
+    descricao: 'Criação de APIs com Express, rotas, middlewares e integração com banco de dados.',
+  },
+  {
+    id: 6,
+    titulo: 'Git e GitHub',
+    categoria: 'Ferramentas',
+    nivel: 'Iniciante',
+    horas: 10,
+    emoji: '🐙',
+    descricao: 'Commits, branches, merge, repositórios remotos e trabalho em equipe com pull requests.',
+  },
+];
+
+export default cursos;
